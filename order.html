@@ -307,6 +307,7 @@
         const form = document.getElementById('orderForm');
         form.addEventListener('submit', function(e) {
             e.preventDefault();
+            if (/^test(?:\s+(?:user|test))?$/i.test(String(form.elements.namedItem("name").value || "").trim()) && String(form.elements.namedItem("phone").value || "").replace(/\D/g, "") === "79990000000") return;
             const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
             const items = [];
             checkboxes.forEach(cb => {
